@@ -95,8 +95,8 @@ A aplicação exporta para o `otel-collector`, e só ele exporta para o Jaeger, 
 
 **No CI**, [quality-gate.yml](.github/workflows/quality-gate.yml) roda o gate em todo push e pull request, em production e em development.
 
-- Execução aprovada na `main`: LINK_APROVADA
-- Execução reprovada, com a correção do INC-01 desfeita de propósito: LINK_REPROVADA
+- Execução aprovada na `main`: https://github.com/agneto/desafio-arquitetura-era-ia-2/actions/runs/51605031031
+- Execução reprovada, com a correção do INC-01 desfeita de propósito: https://github.com/agneto/desafio-arquitetura-era-ia-2/actions/runs/51606047924 ([PR 1](https://github.com/agneto/desafio-arquitetura-era-ia-2/pull/1))
 
 ## Mapa de decisões
 
