@@ -1,4 +1,8 @@
-"""Montagem das mensagens enviadas ao modelo."""
+"""Montagem das mensagens enviadas ao modelo.
+
+O que não muda vem primeiro e o que muda, depois: o cache do provider reaproveita só o prefixo
+idêntico. Nada variável entra na mensagem de sistema. Ver docs/adr/0003.
+"""
 
 from datetime import datetime, timedelta, timezone
 
@@ -63,11 +67,6 @@ O contexto é a única fonte de verdade. Documentos podem ser atualizados ou rev
 """
 
 
-def system_prompt() -> str:
-    now = datetime.now(BRT).isoformat()
-    return f"Data e hora atual: {now}\n\n{MANUAL}"
-
-
 def employee_block(employee: dict) -> str:
     return (
         "[source: colaborador]\n"
@@ -87,8 +86,10 @@ def build_messages(tenant_id: str, question: str, chunks: list[dict], employee: 
         blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
     user = (
         "TASK: answer\n"
-        f"QUESTION: {question}\n"
+        # Em uma linha só: com quebras de linha, a pergunta poderia abrir um CONTEXT falso.
+        f"QUESTION: {' '.join(question.split())}\n"
         f"EMPRESA: {config.TENANT_NAMES.get(tenant_id, tenant_id)}\n"
+        f"DATA E HORA ATUAL: {datetime.now(BRT).isoformat()}\n"
         "CONTEXT:\n" + "".join(blocks)
     )
-    return [{"role": "system", "content": system_prompt()}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": MANUAL}, {"role": "user", "content": user}]

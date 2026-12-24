@@ -1,0 +1,38 @@
+# Única saída de telemetria do sistema: recebe da aplicação, redige e só então repassa ao Jaeger.
+# A redação vale em qualquer ambiente. Ver docs/adr/0005.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/redact:
+    # Se uma instrução falhar, o lote é descartado: melhor perder um trace que exportar sem redigir.
+    error_mode: propagate
+    trace_statements:
+      - context: span
+        statements: &redact
+          # CPF, com ou sem pontuação.
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{3}\\.?\\d{3}\\.?\\d{3}-?\\d{2}\\b", "[CPF REDIGIDO]")'
+          # Valor que vem depois da palavra salário, de qualquer tamanho.
+          - 'replace_all_patterns(attributes, "value", "(?i)(sal[áa]rio\\W{0,5}(?:R\\$$\\s*)?)\\d[\\d.,]*", "$${1}[VALOR REDIGIDO]")'
+          # Qualquer valor a partir de 1.000,00: um salário solto no texto não tem rótulo por perto.
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{1,3}(?:\\.\\d{3})+,\\d{2}\\b", "[VALOR REDIGIDO]")'
+      - context: spanevent
+        statements: *redact
+  batch:
+    timeout: 500ms
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/redact, batch]
+      exporters: [otlp/jaeger]

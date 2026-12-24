@@ -1,4 +1,9 @@
-"""Traces da aplicação, exportados por OTLP/HTTP."""
+"""Traces da aplicação, exportados por OTLP/HTTP para o Collector, que redige e repassa ao Jaeger.
+
+A captura de conteúdo é decidida num lugar só, `content()`, pelo ambiente. Ver docs/adr/0005.
+"""
+
+from contextlib import contextmanager
 
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -19,3 +24,21 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+@contextmanager
+def span(name: str, attributes: dict | None = None, kind: trace.SpanKind = trace.SpanKind.INTERNAL):
+    """Um span por etapa. Do erro vai só o tipo: a mensagem de uma exceção pode carregar conteúdo."""
+    with tracer.start_as_current_span(name, attributes=attributes, kind=kind,
+                                      record_exception=False, set_status_on_exception=False) as current:
+        try:
+            yield current
+        except Exception as error:
+            current.set_attribute("error.type", type(error).__name__)
+            current.set_status(trace.StatusCode.ERROR)
+            raise
+
+
+def content(current: trace.Span, key: str, value: str) -> None:
+    if config.CAPTURE_CONTENT:
+        current.set_attribute(key, value)
