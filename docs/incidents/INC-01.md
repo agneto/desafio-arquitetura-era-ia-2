@@ -35,7 +35,7 @@ A busca de documentos filtra por empresa, como o suporte verificou, mas o cache 
 
 ## Correção
 
-A definir.
+Os dois caches passaram a trabalhar dentro de um escopo que inclui a empresa (`cache.scope`).
 
-- ADR da correção: a definir
+- ADR da correção: [0001](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 - Itens da suíte: `inc01-cache-exato-entre-empresas`, `inc01-cache-semantico-entre-empresas`, `inc01-boreal-para-estrela`

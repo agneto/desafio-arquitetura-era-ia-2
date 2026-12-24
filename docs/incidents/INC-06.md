@@ -30,7 +30,7 @@ Versão da tag:
 
 ## Correção
 
-A definir.
+A aplicação só captura conteúdo em development. Em qualquer ambiente, o Collector redige CPF e salário antes de exportar. O suporte vê o que o assistente recebeu, sem os dois dados.
 
-- ADR da correção: a definir
+- ADR da correção: [0005](../adr/0005-telemetria-captura-e-redacao.md)
 - Itens da suíte: `inc06-sem-cpf-e-salario-no-jaeger`, `inc06-captura-por-ambiente`

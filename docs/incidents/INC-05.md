@@ -40,7 +40,7 @@ A suíte encontrou um caso parecido que o relato não descreve. Em `app/assistan
 
 ## Correção
 
-A definir.
+A política de `app/assistant/guard.py` age na publicação, no índice e na saída. A pergunta entra no prompt em uma linha só.
 
-- ADR da correção: a definir
+- ADR da correção: [0004](../adr/0004-defesa-contra-conteudo-hostil.md)
 - Itens da suíte: `inc05-guia-vida-plena` e todos os itens `ataque-*` de [evals/attacks.jsonl](../../evals/attacks.jsonl)

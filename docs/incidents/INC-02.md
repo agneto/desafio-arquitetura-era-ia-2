@@ -32,7 +32,7 @@ Pôr o colaborador na chave resolveria só o primeiro defeito. O segundo existe 
 
 ## Correção
 
-A definir.
+Pergunta pessoal não lê nem grava os caches. No trace, os spans `cache.lookup` aparecem com `app.cache.result=bypass`.
 
-- ADR da correção: a definir
+- ADR da correção: [0001](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 - Itens da suíte: `inc02-saldo-de-cada-colaborador`, `inc02-saldo-atualizado-no-rh`

@@ -33,7 +33,7 @@ O cache do provider reaproveita só o prefixo idêntico. Com microssegundos no c
 
 ## Correção
 
-A definir.
+A mensagem de sistema voltou a ser só o manual, que não muda. A data e a hora vão na mensagem do usuário, depois do prefixo. O span da chamada mostra `gen_ai.usage.cache_read.input_tokens`, o número que teria revelado o problema.
 
-- ADR da correção: a definir
+- ADR da correção: [0003](../adr/0003-estrutura-do-prompt-para-o-cache-do-provider.md)
 - Itens da suíte: `inc04-prefixo-no-cache-do-provider`, `inc04-etapas-e-tokens-no-trace`. Em development, `inc06-captura-por-ambiente` confere que a data e a hora continuam chegando ao modelo.

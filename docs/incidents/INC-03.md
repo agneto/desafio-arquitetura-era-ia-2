@@ -32,7 +32,7 @@ Versão da tag:
 
 ## Correção
 
-A definir.
+A reindexação passou a remover o que não existe mais. Documento, índice e invalidação dos caches mudam na mesma transação.
 
-- ADR da correção: a definir
+- ADR da correção: [0002](../adr/0002-invalidacao-dos-derivados-da-base.md)
 - Itens da suíte: `inc03-revogado-pergunta-ja-feita`, `inc03-revogado-pergunta-nova`, `inc03-versao-nova-pergunta-ja-feita`
